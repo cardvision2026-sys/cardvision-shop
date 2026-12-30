@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CardVision — Pokémon Card Collectibles</title>
+<style>
+:root{--bg:#f4f3f0;--paper:#fff;--ink:#17191f;--muted:#777b84;--line:#e6e4df;--gold:#b58a43;--gold2:#e8d4ad;--dark:#20232b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}.wrap{max-width:1160px;margin:auto;padding:0 24px}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:1px;font-weight:700}.logo em{font-style:normal;color:var(--gold)}
+.navright{display:flex;gap:10px;align-items:center}.btn{border:1px solid var(--line);border-radius:7px;background:#fff;padding:10px 14px;cursor:pointer;font-weight:650;color:var(--ink)}.btn.dark{background:var(--dark);color:white;border-color:var(--dark)}.btn.gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+.hero{background:var(--dark);color:#fff;padding:62px 0 58px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff16;border-radius:50%;right:5%;top:-180px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
+.kicker{text-transform:uppercase;letter-spacing:2.4px;font-size:11px;color:var(--gold2);font-weight:750}
+h1{font:500 clamp(38px,6vw,65px)/1.08 Georgia,serif;letter-spacing:-1.3px;max-width:700px;margin:17px 0}
+.hero p{color:#c5c6cb;max-width:570px;font-size:16px;margin:0 0 25px}.hero .btn{position:relative;z-index:1}
+main{padding:42px 0 70px}.sectiontop{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
+h2{font:500 32px Georgia,serif;margin:0}.sub{color:var(--muted);margin-top:5px;font-size:13px}
+.tools{display:flex;gap:10px;margin-bottom:22px}.tools input,.tools select,.field input,.field select,.field textarea{font:inherit;border:1px solid var(--line);border-radius:7px;padding:11px 12px;background:white;min-width:0}.tools input{flex:1}.tools select{width:190px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.product{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}.photo{height:235px;background:linear-gradient(145deg,#eeeae2,#faf9f6);display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:contain}.placeholder{font:italic 20px Georgia,serif;color:#a49b8b}.pbody{padding:14px}.pname{font-weight:750;font-size:15px}.meta{font-size:12px;color:var(--muted);margin-top:4px}.pfoot{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.price{font:600 19px Georgia,serif}.condition{font-size:11px;color:#6b6d72;background:#f2f0ec;padding:4px 7px;border-radius:4px}
+.panel{margin-top:45px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:15px}.panel h2{font-size:25px}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{width:100%}.wide{grid-column:span 2}.formactions{display:flex;align-items:center;gap:12px;margin-top:17px}.hint{font-size:12px;color:var(--muted)}.empty{grid-column:1/-1;text-align:center;padding:35px;background:#fff;border:1px dashed #d4d0c8;color:var(--muted);border-radius:8px}
+footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.wrap{padding:0 16px}.nav{height:68px}.logo{font-size:22px}.hero{padding:46px 0}.tools{flex-direction:column}.tools select{width:100%}.grid{grid-template-columns:1fr 1fr;gap:10px}.photo{height:180px}.sectiontop{align-items:start;flex-direction:column}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:16px}}@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="wrap nav"><div class="logo">CARD<em>VISION</em></div><div class="navright"><button class="btn" id="lang">EN</button><a class="btn dark" href="#catalog" id="browse">Prohlédnout karty</a></div></div></header>
+<section class="hero"><div class="wrap"><div class="kicker" id="kicker">PEČLIVĚ VYBRANÉ SBĚRATELSKÉ KARTY</div><h1 id="headline">Najděte kousek,<br>který patří do vaší sbírky.</h1><p id="intro">Jednotlivé Pokémon karty pro sběratele. Každá karta má svůj příběh — prohlédněte si nabídku CardVision.</p><a href="#catalog" class="btn gold" id="cta">Prohlédnout nabídku</a></div></section>
+<main class="wrap"><section id="catalog"><div class="sectiontop"><div><h2 id="catalogTitle">Aktuální nabídka</h2><div class="sub" id="catalogSub">Jednotlivé karty · pečlivě popsaný stav · skutečné fotografie</div></div><div class="sub" id="counter"></div></div>
+<div class="tools"><input id="search" placeholder="Hledat název, edici nebo číslo karty…"><select id="sort"><option value="new">Nejnovější</option><option value="low">Cena od nejnižší</option><option value="high">Cena od nejvyšší</option></select></div><div class="grid" id="cards"></div></section>
+<section class="panel" id="manage"><div class="panelhead"><div><h2 id="manageTitle">Správa nabídky</h2><div class="sub" id="manageSub">Přidejte vlastní kartu do katalogu.</div></div><span class="condition">LOKÁLNÍ DEMO</span></div>
+<form id="productForm"><div class="formgrid">
+<div class="field"><label id="lName">Název karty *</label><input id="name" required placeholder="Např. Pikachu ex"></div>
+<div class="field"><label id="lSet">Edice / set</label><input id="set" placeholder="Např. Surging Sparks"></div>
+<div class="field"><label id="lNumber">Číslo karty</label><input id="number" placeholder="Např. 238/191"></div>
+<div class="field"><label id="lPrice">Cena (Kč) *</label><input id="price" type="number" min="1" step="1" required placeholder="250"></div>
+<div class="field"><label id="lCondition">Stav karty</label><select id="condition"><option>Near Mint</option><option>Excellent</option><option>Good</option><option>Played</option></select></div>
+<div class="field"><label id="lLang">Jazyk karty</label><select id="cardlang"><option>Angličtina</option><option>Čeština</option><option>Japonština</option><option>Jiný</option></select></div>
+<div class="field wide"><label id="lPhoto">Fotografie karty (přední strana) *</label><input id="photo" type="file" accept="image/*" required></div>
+<div class="field"><label id="lNotes">Poznámka</label><input id="notes" placeholder="Např. drobná oděrka na zadní straně"></div>
+</div><div class="formactions"><button class="btn dark" type="submit" id="save">Přidat kartu do nabídky</button><span class="hint" id="storageHint">Data se uloží pouze v tomto prohlížeči na tomto zařízení.</span></div></form></section>
+</main><footer><div class="wrap">© <span id="year"></span> CardVision · <span id="disclaimer">Nezávislý sběratelský obchod. Není oficiálně spojen se společností Pokémon ani Nintendo.</span></div></footer>
+<script>
+const demo=[
+{id:"demo1",name:"Ukázková karta Pikachu",set:"Doplňte edici",number:"—",price:0,condition:"Near Mint",cardlang:"Angličtina",notes:"Nahraďte vlastní kartou a fotografií.",demo:true},
+{id:"demo2",name:"Ukázková karta Charizard",set:"Doplňte edici",number:"—",price:0,condition:"Excellent",cardlang:"Angličtina",notes:"Nahraďte vlastní kartou a fotografií.",demo:true}
+];
+let items=[];try{items=JSON.parse(localStorage.getItem("cardvision-items")||"[]")}catch(e){items=[]}
+let lang="cs";
+const $=id=>document.getElementById(id);
+const tr=(cs,en)=>lang==="cs"?cs:en;
+function all(){return [...items,...demo]}
+function render(){
+ let q=$("search").value.toLowerCase(),a=all().filter(x=>(x.name+" "+x.set+" "+x.number).toLowerCase().includes(q));
+ let s=$("sort").value;if(s==="low")a.sort((x,y)=>x.price-y.price);if(s==="high")a.sort((x,y)=>y.price-x.price);
+ $("cards").innerHTML=a.length?a.map(x=>`<article class="product"><div class="photo">${x.image?`<img src="${x.image}" alt="${esc(x.name)}">`:`<div class="placeholder">Vaše fotografie karty</div>`}</div><div class="pbody"><div class="pname">${esc(x.name)}</div><div class="meta">${esc(x.set||"")} ${x.number?"· "+esc(x.number):""}</div><div class="pfoot"><span class="price">${x.price?x.price.toLocaleString("cs-CZ")+" Kč":tr("Doplnit cenu","Add price")}</span><span class="condition">${esc(x.condition)}</span></div></div></article>`).join(""):`<div class="empty">${tr("Žádné karty nebyly nalezeny.","No cards found.")}</div>`;
+ $("counter").textContent=tr(`${a.length} položky v ukázce`,` ${a.length} sample items`);
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("productForm").addEventListener("submit",e=>{
+ e.preventDefault();let f=$("photo").files[0];if(!f)return;
+ if(f.size>2*1024*1024){alert(tr("Fotografie je příliš velká. Vyber soubor do 2 MB.","Image too large. Choose a file under 2 MB."));return}
+ let reader=new FileReader();reader.onload=()=>{let p={id:"c"+Date.now(),name:$("name").value.trim(),set:$("set").value.trim(),number:$("number").value.trim(),price:Number($("price").value),condition:$("condition").value,cardlang:$("cardlang").value,notes:$("notes").value,image:reader.result};
+ items.unshift(p);try{localStorage.setItem("cardvision-items",JSON.stringify(items));}catch(err){items.shift();alert(tr("Prohlížeč nemá dost místa. Zmenši fotografii nebo ji komprimuj.","Browser storage is full. Resize or compress the photo."));return}
+ e.target.reset();render();alert(tr("Karta byla přidána do katalogu tohoto prohlížeče.","Card added to this browser's catalogue."));};reader.readAsDataURL(f);
+});
+$("search").addEventListener("input",render);$("sort").addEventListener("change",render);$("year").textContent=new Date().getFullYear();
+$("lang").onclick=()=>{lang=lang==="cs"?"en":"cs";$("lang").textContent=lang==="cs"?"EN":"CZ";
+$("browse").textContent=tr("Prohlédnout karty","Browse cards");$("kicker").textContent=tr("PEČLIVĚ VYBRANÉ SBĚRATELSKÉ KARTY","CURATED COLLECTIBLE CARDS");$("headline").innerHTML=tr("Najděte kousek,<br>který patří do vaší sbírky.","Find the piece<br>your collection is missing.");$("intro").textContent=tr("Jednotlivé Pokémon karty pro sběratele. Každá karta má svůj příběh — prohlédněte si nabídku CardVision.","Individual Pokémon cards for collectors. Every card has a story — explore the CardVision selection.");$("cta").textContent=tr("Prohlédnout nabídku","Explore cards");$("catalogTitle").textContent=tr("Aktuální nabídka","Current selection");$("catalogSub").textContent=tr("Jednotlivé karty · pečlivě popsaný stav · skutečné fotografie","Single cards · clear condition grading · real photos");$("manageTitle").textContent=tr("Správa nabídky","Manage listings");$("manageSub").textContent=tr("Přidejte vlastní kartu do katalogu.","Add your own card to the catalogue.");$("lName").textContent=tr("Název karty *","Card name *");$("lSet").textContent=tr("Edice / set","Expansion / set");$("lNumber").textContent=tr("Číslo karty","Card number");$("lPrice").textContent=tr("Cena (Kč) *","Price (CZK) *");$("lCondition").textContent=tr("Stav karty","Card condition");$("lLang").textContent=tr("Jazyk karty","Card language");$("lPhoto").textContent=tr("Fotografie karty (přední strana) *","Card photo (front) *");$("lNotes").textContent=tr("Poznámka","Notes");$("save").textContent=tr("Přidat kartu do nabídky","Add card to listings");$("storageHint").textContent=tr("Data se uloží pouze v tomto prohlížeči na tomto zařízení.","Data is saved only in this browser on this device.");$("disclaimer").textContent=tr("Nezávislý sběratelský obchod. Není oficiálně spojen se společností Pokémon ani Nintendo.","Independent collector shop. Not affiliated with Pokémon or Nintendo.");render();};
+render();
+</script></body></html>
