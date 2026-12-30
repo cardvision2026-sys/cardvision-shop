@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CardVision — Pokémon Cards</title>
+  <meta name="description" content="CardVision — obchod se sběratelskými Pokémon kartami.">
+  <style>
+    :root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--muted:#9eabc0;--gold:#e7c77b;--line:#26334a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263858 0,transparent 55%),var(--bg);color:#f5f6fa;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{max-width:1120px;margin:auto;padding:26px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font-size:1.35rem;font-weight:800;letter-spacing:.18em}.brand span{color:var(--gold)}
+    button{background:transparent;color:inherit;border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer}
+    main{max-width:1120px;margin:auto;padding:70px 22px}.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem}
+    h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;max-width:760px;margin:18px 0}
+    p{color:var(--muted);max-width:650px}.hero{padding:42px 0 58px}.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:38px 0}
+    .notice{border:1px solid var(--line);background:rgba(17,26,43,.75);padding:24px;border-radius:18px;max-width:720px}
+    .notice strong{color:var(--gold)}footer{max-width:1120px;margin:auto;padding:24px 22px 40px;color:#7f8ba0;border-top:1px solid var(--line);font-size:.85rem}
+    @media(max-width:600px){header{padding:20px 16px}main{padding:45px 16px}.brand{font-size:1.05rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">CARD<span>VISION</span></div>
+    <button id="lang" type="button" aria-label="Switch language">EN</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow" id="eyebrow">Pokémon TCG · Sběratelský výběr</div>
+      <h1 id="headline">Najdi kartu, která patří do tvé sbírky.</h1>
+      <p id="intro">Pečlivě vybrané jednotlivé Pokémon karty. Každý kus bude mít vlastní fotografie, popis stavu a jasnou cenu.</p>
+      <div class="rule"></div>
+      <div class="notice">
+        <strong id="status">CardVision se připravuje.</strong>
+        <p id="detail">Právě připravujeme katalog. Nabídka karet se zde objeví po dokončení obchodu.</p>
+      </div>
+    </section>
+  </main>
+  <footer id="footer">CardVision · Nezávislý obchod se sběratelskými kartami. Není oficiálně spojen se společností Pokémon.</footer>
+  <script>
+    const copy={
+      cs:{eyebrow:"Pokémon TCG · Sběratelský výběr",headline:"Najdi kartu, která patří do tvé sbírky.",intro:"Pečlivě vybrané jednotlivé Pokémon karty. Každý kus bude mít vlastní fotografie, popis stavu a jasnou cenu.",status:"CardVision se připravuje.",detail:"Právě připravujeme katalog. Nabídka karet se zde objeví po dokončení obchodu.",footer:"CardVision · Nezávislý obchod se sběratelskými kartami. Není oficiálně spojen se společností Pokémon.",button:"EN"},
+      en:{eyebrow:"Pokémon TCG · Collector’s selection",headline:"Find the card that belongs in your collection.",intro:"Carefully selected individual Pokémon cards. Every card will have its own photos, condition details and clear pricing.",status:"CardVision is getting ready.",detail:"We are preparing the catalogue. Cards will appear here once the shop is ready.",footer:"CardVision · An independent trading card shop. Not affiliated with The Pokémon Company.",button:"CZ"}
+    };
+    let language="cs";
+    document.getElementById("lang").addEventListener("click",()=>{language=language==="cs"?"en":"cs";const c=copy[language];for(const id of ["eyebrow","headline","intro","status","detail","footer"])document.getElementById(id).textContent=c[id];document.getElementById("lang").textContent=c.button;document.documentElement.lang=language;});
+  </script>
+</body>
+</html>
